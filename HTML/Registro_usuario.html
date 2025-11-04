@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="../CSS/Registro_usuario.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="#nosotros">Sobre Nosotros</a></li>
+          <li><a href="Tienda.html">Productos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h2>Registro de Usuario</h2>
+      <form id="registroForm">
+        <div class="input-group">
+          <label for="nombre">Nombre:</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ingresa tu nombre"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="cedula">Cédula:</label>
+          <input
+            type="text"
+            id="cedula"
+            name="cedula"
+            placeholder="Ingrese su cédula"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="correo">Correo Electrónico:</label>
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="ejemplo@correo.com"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="celular">Celular:</label>
+          <input
+            type="tel"
+            id="celular"
+            name="celular"
+            placeholder="Ingrese su número"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="ciudad">Ciudad/Pueblo:</label>
+          <select id="ciudad" name="ciudad" required></select>
+        </div>
+
+        <button type="submit">Registrar</button>
+        <br /><br />
+        <a href="InicioSesion.html">¿Ya tiene cuenta?</a>
+      </form>
+      <p id="mensaje"></p>
+    </div>
+
+    <script src="../js/registro.js"></script>
+    <!-- Asegúrate de enlazar el JS con registro.js -->
+
+    <footer>
+      <p>&copy; 2024 Liliana.com - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="../js/pie_pagina.js"></script>
+    <!-- Asegúrate de enlazar el JS del carrusel -->
+  </body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../CSS/TodosCategoria.css">
+</head>
+<body>
+       <!-- Primer encabezado: Menú de navegación -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="Tienda.html">Inicio</a></li>
+        <li><a href="inicio.html">Sobre Nosotros</a></li>
+        <li><a href="/HTML/inicio.html#contacto">Contacto</a></li>
+        <li id="usuario-nombre" style="display: none;"><a href="Usuario.html" id="link-usuario"></a></li>
+<li id="sesion-item"><a href="InicioSesion.html" id="sesion-link">Iniciar Sesión</a></li>
+
+      </ul>
+    </nav>
+  </header>
+ <!-- Segundo encabezado: Logo, búsqueda y categorías -->
+  <header id="fondo">
+    <div class="logo">
+      <span>Papelería</span>
+      <span>Liliana - Jugueteria</span>
+      <br>
+      <input type="text" id="buscar" placeholder="Buscar...">
+      <button id="button1" type="button">Buscar</button>
+    </div>
+    </header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+
+<!-- HTML: botón flotante del carrito -->
+<div class="carrito-flotante">
+    🛒
+    <span class="contador">3</span>
+  </div>
+
+  
+    <!-- Contenedor de productos centrado -->
+<div class="contenedor-productos">
+
+    <!-- Producto 0 -->
+    <div id="margen" class="margenes">
+        <div id="producto2" class="producto">
+            <img src="../img/norma.jpg" alt="Producto 2" class="producto-img">
+            <h2>Lápices de Colores</h2>
+            <p>Precio: $18000</p>
+            <label for="cantidad2">Cantidad:</label>
+            <input type="number" id="cantidad2" name="cantidad2" value="1" min="1" max="10">
+            <button class="btn-agregar">Agregar al carrito</button>
+        
+        </div>
+    </div><br>
+
+    <!-- Producto 1 -->
+    <div id="margen1" class="margenes">
+        <div id="producto2" class="producto">
+            <img src="../img/pegante.jpg" alt="Producto 2" class="producto-img">
+            <h2>Lápices de Colores</h2>
+            <p>Precio: $10.00</p>
+            <label for="cantidad2">Cantidad:</label>
+            <input type="number" id="cantidad2" name="cantidad2" value="1" min="1" max="10">
+            <button class="btn-agregar">Agregar al carrito</button>
+        </div>
+    </div><br>
+
+
+    <footer>
+        <p>&copy; 2024 Liliana.com - Todos los derechos reservados</p>
+    </footer>
+    <script src="../js/pie_pagina.js"></script> <!-- Asegúrate de enlazar el JS del carrusel -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+          const sesionLink = document.getElementById("sesion-link");
+          const usuarioLink = document.getElementById("link-usuario");
+          const usuarioNombre = document.getElementById("usuario-nombre");
+          const usuarioSesion = JSON.parse(localStorage.getItem("usuarioSesion"));
+      
+          if (usuarioSesion && usuarioSesion.nombre) {
+              // Mostrar nombre del usuario y botón "Cerrar sesión"
+              usuarioNombre.style.display = "inline-block";
+              usuarioLink.textContent = usuarioSesion.nombre;
+              usuarioLink.href = "Usuario.html";
+      
+              sesionLink.textContent = "Cerrar Sesión";
+              sesionLink.href = "#";
+              sesionLink.addEventListener("click", (e) => {
+                  e.preventDefault();
+                  localStorage.removeItem("usuarioSesion");
+                  window.location.href = "InicioSesion.html";
+              });
+          } else {
+              // Sin sesión activa
+              usuarioNombre.style.display = "none";
+              sesionLink.textContent = "Iniciar Sesión";
+              sesionLink.href = "InicioSesion.html";
+          }
+      });
+      </script>
+      
+</body>
+</html>

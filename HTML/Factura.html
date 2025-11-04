@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Factura Cliente</title>
+  <link rel="stylesheet" href="../CSS/Factura.css">
+</head>
+<body>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+     <!-- Primer encabezado: Menú de navegación -->
+     <header>
+        <nav>
+          <ul>
+            <li><a href="Tienda.html">Inicio</a></li>
+            <li><a href="inicio.html">Sobre Nosotros</a></li>
+            <li><a href="/HTML/inicio.html#contacto">Contacto</a></li>
+            <li id="usuario-nombre" style="display: none;"><a href="Usuario.html" id="link-usuario"></a></li>
+<li id="sesion-item"><a href="InicioSesion.html" id="sesion-link">Iniciar Sesión</a></li>
+
+          </ul>
+        </nav>
+      </header>
+      
+  <div class="contenedor">
+    <br>
+    <br>
+    <br>
+
+    <h2>Factura</h2>
+    <table id="factura">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio Unitario</th>
+          <th>Cantidad</th>
+          <th>Total</th>
+          <th>Eliminar</th> <!-- Nueva columna -->
+        </tr>
+      </thead>
+      <tbody id="tabla-productos">
+   
+      </tbody>
+    </table>
+
+    <div class="total-section">
+      <p>Subtotal: $<span id="subtotal">0</span></p>
+      <p>IVA (19%): $<span id="iva">0</span></p>
+      <p>Total a Pagar: $<span id="total">0</span></p>
+    </div>
+
+    <button id="pagarBtn">Pagar</button>
+    <button id="descargarPDF">Descargar PDF</button>
+
+    <p id="mensajePago" class="exito"></p>
+
+    
+  <footer>
+    <p>&copy; 2024 Liliana.com - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="../js/Factura.js"></script>
+  <script src="../js/pie_pagina.js"></script> <!-- Asegúrate de enlazar el JS del carrusel -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const sesionLink = document.getElementById("sesion-link");
+        const usuarioLink = document.getElementById("link-usuario");
+        const usuarioNombre = document.getElementById("usuario-nombre");
+        const usuarioSesion = JSON.parse(localStorage.getItem("usuarioSesion"));
+    
+        if (usuarioSesion && usuarioSesion.nombre) {
+            // Mostrar nombre del usuario y botón "Cerrar sesión"
+            usuarioNombre.style.display = "inline-block";
+            usuarioLink.textContent = usuarioSesion.nombre;
+            usuarioLink.href = "Usuario.html";
+    
+            sesionLink.textContent = "Cerrar Sesión";
+            sesionLink.href = "#";
+            sesionLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                localStorage.removeItem("usuarioSesion");
+                window.location.href = "InicioSesion.html";
+            });
+        } else {
+            // Sin sesión activa
+            usuarioNombre.style.display = "none";
+            sesionLink.textContent = "Iniciar Sesión";
+            sesionLink.href = "InicioSesion.html";
+        }
+    });
+    </script>
+    
+
+</body>
+</html>

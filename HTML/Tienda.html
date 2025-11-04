@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tienda</title>
+  <link rel="stylesheet" href="../CSS/Tienda.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="Tienda.html">Inicio</a></li>
+        <li><a href="inicio.html">Sobre Nosotros</a></li>
+        <li><a href="/HTML/inicio.html#contacto">Contacto</a></li>
+        <li id="usuario-nombre" style="display: none;"><a href="Usuario.html" id="link-usuario"></a></li>
+        <li id="sesion-item"><a href="InicioSesion.html" id="sesion-link">Iniciar Sesión</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <header id="fondo">
+    <div class="logo">
+      <span>Papelería</span>
+      <span>Liliana</span>
+      <br />
+      <input type="text" id="buscar" placeholder="Buscar..." />
+      <button id="button1" type="button">Buscar</button>
+    </div>
+    <div class="search-container">
+      <select name="Categorias" id="categorias" onchange="redirigirCategoria()">
+        <option value="">Categorias</option>
+        <option value="CategAccesorios.html">Accesorios</option>
+        <option value="CategJugueteria.html">Jugueteria</option>
+        <option value="CategPapeleria.html">Papeleria</option>
+      </select>
+    </div>
+  </header>
+
+  <div id="boton-carrito" class="carrito-flotante" onclick="mostrarCarrito()">
+    🛒 <span id="contador-carrito" class="contador">0</span>
+  </div>
+
+  <div id="modal-carrito" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar" onclick="cerrarCarrito()">&times;</span>
+      <h2>Tu carrito</h2>
+      <div id="contenido-carrito"></div>
+      <button id="btn-pagar" onclick="IrFactura()">Pagar</button>
+    </div>
+  </div>
+
+  <div class="carrusel">
+    <div class="carrusel-contenido">
+      <div class="carrusel-item"><img src="../img/corona.jpg" alt="imagen 1" /></div>
+      <div class="carrusel-item"><img src="../img/llaveros.jpg" alt="Imagen 2" /></div>
+      <div class="carrusel-item"><img src="../img/ositos cariñositosjpg.jpg" alt="Imagen 3" /></div>
+    </div>
+    <button class="carrusel-prev">❮</button>
+    <button class="carrusel-next">❯</button>
+  </div>
+
+  <div class="contenedor-productos" id="contenedor-productos"></div>
+
+  <footer>
+    <p>&copy; 2024 Liliana.com - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    function redirigirCategoria() {
+      const seleccion = document.getElementById("categorias").value;
+      if (seleccion) {
+        window.location.href = seleccion;
+      }
+    }
+  </script>
+
+  <script>
+    let productosCargados = [];
+    let carrito = JSON.parse(sessionStorage.getItem("carrito")) || [];
+
+    function mostrarProductos(productos) {
+      const contenedor = document.getElementById("contenedor-productos");
+      contenedor.innerHTML = "";
+
+      productos.forEach((producto, index) => {
+        const div = document.createElement("div");
+        div.className = "margenes";
+        div.id = `margen${index}`;
+        div.innerHTML = `
+          <div class="producto">
+            <img src="${producto.ImagenURL || 'img/producto2.jpg'}" alt="${producto.Nombre}" class="producto-img" />
+            <h2>${producto.Nombre}</h2>
+            <p>Precio: $${producto.Precio.toFixed(2)}</p>
+            <label for="cantidad${index}">Cantidad:</label>
+            <input type="number" id="cantidad${index}" name="cantidad${index}" value="1" min="1" max="${producto.Cantidad}" />
+            <button class="btn-agregar" onclick="agregarAlCarrito('${producto.Nombre}', ${producto.Precio}, 'cantidad${index}')">Agregar al carrito</button>
+          </div>
+        `;
+        contenedor.appendChild(div);
+      });
+    }
+
+    function agregarAlCarrito(nombre, precio, inputId) {
+      const cantidad = parseInt(document.getElementById(inputId).value);
+      const existente = carrito.find(item => item.nombre === nombre);
+      if (existente) {
+        existente.cantidad += cantidad;
+      } else {
+        carrito.push({ nombre, precio, cantidad });
+      }
+      sessionStorage.setItem("carrito", JSON.stringify(carrito));
+      actualizarContador();
+      alert(`Se agregó ${cantidad} unidad(es) de "${nombre}" al carrito.`);
+    }
+
+    function mostrarCarrito() {
+      const modal = document.getElementById("modal-carrito");
+      const contenido = document.getElementById("contenido-carrito");
+      contenido.innerHTML = "";
+
+      if (carrito.length === 0) {
+        contenido.innerHTML = '<p class="carrito-vacio">El carrito está vacío.</p>';
+      } else {
+        carrito.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.innerHTML = `
+            <strong>${item.nombre}</strong><br>
+            Cantidad: ${item.cantidad}<br>
+            Subtotal: $${(item.precio * item.cantidad).toFixed(2)}
+            <button onclick="eliminarDelCarrito(${index})" style="margin-left: 10px; background:red; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">Eliminar</button>
+            <hr>
+          `;
+          contenido.appendChild(div);
+        });
+      }
+
+      modal.style.display = "block";
+    }
+
+    function eliminarDelCarrito(index) {
+      carrito.splice(index, 1);
+      sessionStorage.setItem("carrito", JSON.stringify(carrito));
+      mostrarCarrito();
+      actualizarContador();
+    }
+
+    function cerrarCarrito() {
+      document.getElementById("modal-carrito").style.display = "none";
+    }
+
+    function actualizarContador() {
+      const total = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+      const contador = document.getElementById("contador-carrito");
+      if (contador) contador.textContent = total;
+    }
+
+    function IrFactura() {
+  const usuarioSesion = JSON.parse(localStorage.getItem("usuarioSesion"));
+
+  if (!usuarioSesion || !usuarioSesion.nombre) {
+    alert("Debes iniciar sesión para realizar una compra.");
+    window.location.href = "InicioSesion.html";
+    return;
+  }
+
+  // Guardamos el carrito para factura
+  sessionStorage.setItem("carrito", JSON.stringify(carrito));
+
+  // Redirigimos sin vaciar aún
+  window.location.href = "Factura.html";
+}
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("http://localhost:3000/api/productos")
+        .then(res => res.json())
+        .then(data => {
+          productosCargados = data;
+          mostrarProductos(productosCargados);
+          actualizarContador();
+        });
+
+      document.getElementById("button1").addEventListener("click", () => {
+        const texto = document.getElementById("buscar").value.toLowerCase();
+        const filtrados = productosCargados.filter(p => p.Nombre.toLowerCase().includes(texto));
+        mostrarProductos(filtrados);
+      });
+    });
+
+    // Cerrar el modal al hacer clic fuera
+    window.onclick = function (event) {
+      const modal = document.getElementById("modal-carrito");
+      if (event.target === modal) {
+        cerrarCarrito();
+      }
+    };
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const sesionLink = document.getElementById("sesion-link");
+      const usuarioLink = document.getElementById("link-usuario");
+      const usuarioNombre = document.getElementById("usuario-nombre");
+      const usuarioSesion = JSON.parse(localStorage.getItem("usuarioSesion"));
+
+      if (usuarioSesion && usuarioSesion.nombre) {
+        usuarioNombre.style.display = "inline-block";
+        usuarioLink.textContent = usuarioSesion.nombre;
+        usuarioLink.href = "Usuario.html";
+
+        sesionLink.textContent = "Cerrar Sesión";
+        sesionLink.href = "#";
+        sesionLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          localStorage.removeItem("usuarioSesion");
+          window.location.href = "InicioSesion.html";
+        });
+      } else {
+        usuarioNombre.style.display = "none";
+        sesionLink.textContent = "Iniciar Sesión";
+        sesionLink.href = "InicioSesion.html";
+      }
+    });
+  </script>
+
+  <script src="../js/Carrusel.js"></script>
+  <script src="../js/pie_pagina.js"></script>
+</body>
+</html>

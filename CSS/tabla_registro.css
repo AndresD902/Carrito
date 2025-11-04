@@ -1,0 +1,99 @@
+body {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+    width: 80%;
+    max-width: 800px;
+    text-align: center;
+}
+
+/* Título */
+h2 {
+    color: #444;
+}
+
+/* Barra de búsqueda */
+#busqueda {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+/* Encabezado de la tabla */
+th {
+    background: #2575fc;
+    color: white;
+}
+
+/* Alternancia de colores en filas */
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Efecto hover */
+tr:hover {
+    background-color: #d0e2ff;
+    transition: 0.3s;
+}
+
+/* Botón de eliminación */
+button {
+    background: #ff4b5c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1e40;
+}
+
+footer {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    opacity: 0;   /* Ocultar el footer inicialmente */
+    visibility: hidden; /* Evitar que ocupe espacio */
+   
+}
+
+/* Cuando el usuario llegue al final de la página, se mostrará */
+footer.show {
+    opacity: 1;
+    visibility: visible;
+}

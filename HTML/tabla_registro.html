@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuarios</title>
+    <link rel="stylesheet" href="../CSS/tabla_registro.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Lista de Usuarios Registrados</h2>
+
+        <!-- Input para búsqueda en la tabla -->
+        <input type="text" id="busqueda" placeholder="🔍 Buscar usuario..." onkeyup="filtrarTabla()">
+
+        <!-- Tabla de registros -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Correo Electrónico</th>
+                    <th>Celular</th>
+                    <th>Ciudad/Pueblo</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="tablaUsuarios">
+                <!-- Aquí se agregarán los datos dinámicamente -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="../js/tabla.js"></script>
+    <script src="../js/pie_pagina.js"></script> <!-- Asegúrate de enlazar el JS del carrusel -->
+</body>
+</html>

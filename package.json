@@ -1,0 +1,25 @@
+{
+  "name": "carrito",
+  "version": "1.0.0",
+  "description": "primero que todo, se tiene un inicio de sesion que iniciara con su correo electronico para el usuario, un previo registro de sus datos personales, luego lo envia a",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paola2244/carrito.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/paola2244/carrito/issues"
+  },
+  "homepage": "https://github.com/paola2244/carrito#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mssql": "^11.0.1"
+  }
+}

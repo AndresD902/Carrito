@@ -1,0 +1,233 @@
+/* Reset de estilos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding-bottom: 50px; /* Ajusta el valor según la altura del footer */
+    padding-top: 10px; /* Agrega un espacio para que el contenido no quede tapado */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    justify-content: center; /* Para centrar el contenedor principal */
+    align-items: flex-start; /* Alineación en la parte superior */
+    height: 100vh; /* Para que ocupe la altura completa de la página */
+}
+
+/* ==========================
+   HEADER PRINCIPAL FIJO
+   ========================== */
+   header {
+    background: #333;
+    color: #fff;
+    padding: 16px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1001;
+    margin:0;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+    margin:0;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin:0;
+}
+
+
+/* ==========================
+   SEGUNDO HEADER - FONDO
+   ========================== */
+   #fondo {
+    background-color: #438fe0;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 90px;
+    position: fixed;
+    top: 50px;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo {
+    text-align: center;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+/* ==========================
+   BÚSQUEDA Y SELECT
+   ========================== */
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 80%;
+    padding: 10px 0;
+}
+
+#buscar {
+    width: 400px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 15px;
+    border: none;
+}
+
+#button1 {
+    padding: 10px 20px;
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#button1:hover {
+    background-color: #ff4500;
+}
+
+
+/* Contenedor de productos */
+.contenedor-productos {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los productos salten a la siguiente fila si no caben */
+    justify-content: center; /* Centra los productos horizontalmente */
+    gap: 20px; /* Espacio entre los productos */
+    padding: 20px;
+    max-width: 1200px; /* Controla el ancho máximo del contenedor */
+    margin:0 auto;
+}
+
+/* Estilo de cada producto */
+.producto {
+    background-color: #fff;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px; /* Añade espacio entre las filas de productos */
+}
+
+.producto-img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 22px;
+    color: #333;
+}
+
+p {
+    font-size: 18px;
+    color: #666;
+}
+
+label {
+    font-size: 16px;
+}
+
+input[type="number"] {
+    padding: 5px;
+    width: 60px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.btn-agregar {
+    background-color: #438fe0;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+.btn-agregar:hover {
+    background-color: #357acb;
+}
+
+footer {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    opacity: 0;   /* Ocultar el footer inicialmente */
+    visibility: hidden; /* Evitar que ocupe espacio */
+   
+}
+
+/* Cuando el usuario llegue al final de la página, se mostrará */
+footer.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/*carrito de compras*/
+/* CSS: estilo del carrito flotante */
+.carrito-flotante {
+    position: fixed;
+    top: 15%;
+    right: 20px;
+    transform: translateY(-50%);
+    background-color: #ff9800;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+  }
+  
+  .carrito-flotante:hover {
+    background-color: #e68a00;
+  }
+  
+  /* Contador de productos */
+  .contador {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: red;
+    color: white;
+    font-size: 14px;
+    padding: 2px 6px;
+    border-radius: 50%;
+  }
+  
+

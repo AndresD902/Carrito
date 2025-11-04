@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil</title>
+    <link rel="stylesheet" href="../CSS/InicioSesion.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="Tienda.html">Inicio</a></li>
+                <li><a href="inicio.html">Sobre Nosotros</a></li>
+                <li><a href="/HTML/inicio.html#contacto">Contacto</a></li>
+                <li id="usuario-nombre" style="display: none;"><a href="Usuario.html" id="link-usuario"></a></li>
+<li id="sesion-item"><a href="InicioSesion.html" id="sesion-link">Iniciar Sesión</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <div class="login-container" style="margin-top: 100px;">
+        <h2>Perfil de Usuario</h2>
+        <div id="mensaje" style="color: red; margin-bottom: 10px;"></div>
+
+        <p><strong>Nombre:</strong> <span id="nombre"></span></p>
+        <p><strong>Correo:</strong> <span id="correo"></span></p>
+        <p><strong>Cédula:</strong> <span id="cedula"></span></p>
+        <p><strong>Celular:</strong> <span id="celular"></span></p>
+        <p><strong>Ciudad:</strong> <span id="ciudad"></span></p>
+
+        <button id="cerrarSesion">Cerrar Sesión</button>
+    </div>
+
+    <script src="../js/usuario.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const sesionItem = document.getElementById("sesion-item");
+            const sesionLink = document.getElementById("sesion-link");
+            const usuario = JSON.parse(localStorage.getItem("usuarioSesion"));
+        
+            if (usuario && usuario.correo && usuario.celular) {
+                sesionLink.textContent = "Cerrar Sesión";
+                sesionLink.href = "#";
+        
+                sesionLink.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem("usuarioSesion");
+                    window.location.href = "InicioSesion.html";
+                });
+            } else {
+                sesionLink.textContent = "Iniciar Sesión";
+                sesionLink.href = "InicioSesion.html";
+            }
+        });
+        </script>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const sesionLink = document.getElementById("sesion-link");
+                const usuarioLink = document.getElementById("link-usuario");
+                const usuarioNombre = document.getElementById("usuario-nombre");
+                const usuarioSesion = JSON.parse(localStorage.getItem("usuarioSesion"));
+            
+                if (usuarioSesion && usuarioSesion.nombre) {
+                    // Mostrar nombre del usuario y botón "Cerrar sesión"
+                    usuarioNombre.style.display = "inline-block";
+                    usuarioLink.textContent = usuarioSesion.nombre;
+                    usuarioLink.href = "Usuario.html";
+            
+                    sesionLink.textContent = "Cerrar Sesión";
+                    sesionLink.href = "#";
+                    sesionLink.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        localStorage.removeItem("usuarioSesion");
+                        window.location.href = "InicioSesion.html";
+                    });
+                } else {
+                    // Sin sesión activa
+                    usuarioNombre.style.display = "none";
+                    sesionLink.textContent = "Iniciar Sesión";
+                    sesionLink.href = "InicioSesion.html";
+                }
+            });
+            </script>
+            
+</body>
+</html>
+

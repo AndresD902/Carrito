@@ -1,0 +1,118 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    padding-bottom: 50px; /* Ajusta el valor según la altura del footer */
+}
+header nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#letra {
+        font-family:'Times New Roman', Times, serif;/* Tipo de letra */
+        font-size: 20px; /* Tamaño de la letra */
+        color: #333; /* Color del texto */
+        font-weight: bold; /* Negrita */
+        text-align: center; /* Alineación */
+        text-transform: uppercase; /* Convertir a mayúsculas */
+        margin-left: 20px; /* Espacio hacia la izquierda */
+
+    }
+    
+
+#codigo{
+    font-size: 19px;
+    width: 400px;
+    margin-left: 10px; /* Aplica un margen de 10px en todos los lados */
+    display: inline-block; /* Asegura que el margin funcione como se espera */
+    
+}
+header {
+    background: #333;
+    color: #fff;
+    padding: 10px 0;
+}
+header nav ul {
+    list-style: none;
+    text-align: center;
+}
+
+#descripcion{
+    font-size: 19px;
+    width: 400px;
+    margin-left: 10px; /* Aplica un margen de 10px en todos los lados */
+    display: inline-block;
+}
+#contenedor_productos{
+    
+    border-style:ridge; 
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px; /* Evita que se haga demasiado grande */
+    min-height: 90vh; /* Se adapta mejor a la pantalla */
+    background-color: white;
+    padding: 20px; /* Espacio interno */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center; 
+    margin: auto; 
+   
+}
+#boton_conte{
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+
+}
+#boton1{
+ 
+    width: 80px; /* Ancho del div */
+    height: 30px;
+   
+}
+#registro{
+    text-align: center;
+}
+#imagin{
+    font-size: 17px;
+    width: 300px;
+    /*display: block;
+    margin-top: 5px; /* Espacio entre el label y el input */
+}
+
+footer {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    opacity: 0;   /* Ocultar el footer inicialmente */
+    visibility: hidden; /* Evitar que ocupe espacio */
+   
+}
+
+/* Cuando el usuario llegue al final de la página, se mostrará */
+footer.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+
+
+

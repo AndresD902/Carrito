@@ -1,0 +1,132 @@
+body {
+    background-color: #f3f3f3;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  /* ==========================
+   HEADER PRINCIPAL FIJO
+   ========================== */
+   header {
+    background: #333;
+    color: #fff;
+    padding: 16px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1001;
+    margin:0;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+    margin:0;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin:0;
+}
+
+
+/*contenedor de la factura*/
+.contenedor {
+    width: 80%;
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 30px;
+    border: 2px solid #ccc; /* 👈 Borde visible */
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  }
+  
+
+
+
+
+  .factura-container {
+    width: 80%;
+    max-width: 800px;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+  }
+  
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  input[type="number"], input[type="text"] {
+    padding: 5px;
+    margin: 5px;
+    width: 150px;
+  }
+  
+  button {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    margin: 10px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #2980b9;
+  }
+  
+  .resumen {
+    text-align: left;
+    margin-top: 20px;
+  }
+
+  #pagarBtn {
+    display: block;
+    margin: 20px auto;
+  }
+  
+/* ==========================
+   PIE DE PAGINA FIJO
+   ========================== */
+
+  footer {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    opacity: 1;   /* Ocultar el footer inicialmente */
+    visibility: hidden; /* Evitar que ocupe espacio */
+   
+}
+
+/* Cuando el usuario llegue al final de la página, se mostrará */
+footer.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+  

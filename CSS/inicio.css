@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    padding-bottom: 50px; /* Ajusta el valor según la altura del footer */
+}
+
+header {
+    background: #333;
+    color: #fff;
+    padding: 10px 0;
+    
+}
+
+header nav ul {
+    list-style: none;
+    text-align: center;
+}
+
+header nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    background-color: #0063FF;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+}
+
+.btn {
+    background-color: #be007f;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 20px;
+    cursor: pointer;
+  
+   
+}
+.btn:hover{
+    transition: .60s ease;
+    filter:contrast(100%);
+
+}
+
+
+
+/* Estilos para la sección de contacto */
+#contacto {
+    background-color: #003366;
+    color: white;
+    padding: 20px 20px;
+  }
+  
+  .contacto-container {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+  }
+  
+  .info-contacto,
+  .formulario-contacto {
+    flex: 1 1 45%;
+  }
+  
+  .info-contacto p {
+    margin: 8px 0;
+  }
+  
+  
+  .formulario-contacto form {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .formulario-contacto label {
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: left;
+  }
+  
+  .formulario-contacto input,
+  .formulario-contacto textarea {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    resize: vertical;
+  }
+  
+  .formulario-contacto button {
+    margin-top: 8px;
+    padding: 8px;
+    background-color: #005bb5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .formulario-contacto button:hover {
+    background-color: #004999;
+  }
+  
+
+
+
+
+
+
+section {
+    padding: 20px;
+    text-align: center;
+}
+
+.productos {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.producto {
+    background-color: white;
+    padding: 20px;
+    margin: 10px;
+    width: 30%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.producto img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; /* Para darle bordes redondeados */
+    object-fit: cover; /* Para asegurar que la imagen se ajuste bien dentro del contenedor */
+}
+
+
+footer {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    opacity: 0;   /* Ocultar el footer inicialmente */
+    visibility: hidden; /* Evitar que ocupe espacio */
+   
+}
+
+/* Cuando el usuario llegue al final de la página, se mostrará */
+footer.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+

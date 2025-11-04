@@ -1,0 +1,52 @@
+#parra{
+    font-size: 32px; /*poner tamaño a la letra*/
+    font-style: oblique; /*poner estilo a la letra y se vea cursiva o como quiera*/
+    font-weight: 800;
+}
+#parra2{
+    font-size: 40px; /*poner tamaño a la letra*/
+    font-family: 'Times New Roman', Times, serif;/*tipografia de letra, sino te gusta ve a google fonts*/
+    /* y copias esto o cualquiera que te guste*/
+        font-family: "Nerko One", cursive;
+        font-weight: 500; /*grosor de la letra, negrilla*/
+        font-style: normal;
+}
+#parra3{
+    font-size: 20px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+}
+#container1{
+border-style: dashed;/*para poner bordes al contenedor*/
+border-color: blue;/*para ponerle color al borde*/
+border-radius: 10px;/*para que los bordes sean redondos*/
+}
+#container2{
+border-style:solid;/*para bordes styles*/
+border-width:6px;/*ancho del borde*/
+border-radius: 10px 40px;/* para que dos de las esquinas se redonden dependiendo de cuanto quieras*/
+background-image:url(../imagen/rosado.jpg);
+}
+
+#container3{
+    border-style:double;
+    background-color: aquamarine;/*pone un color de fondo*/
+    opacity: 1.0;
+}
+#naveg{
+font-size: 30px;
+
+}
+
+
+h1{
+    color:#00b1f9; /*color del la letra*/
+}
+#ol{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; /*cambiar el tipo de letra*/
+}
+.conectar_grupo_elementos{
+    color: rgb(87, 17, 34);
+}
+/*estilos de mi pagina*/
+/*traer un formulario de 20 campos diferentes de cualquier tema*/

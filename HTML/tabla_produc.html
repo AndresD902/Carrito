@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Productos</title>
+    <link rel="stylesheet" href="../CSS/tabla_produc.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Inicio</a></li>
+            <li><a href="#nosotros">Sobre Nosotros</a></li>
+            <li><a href="Tienda.html">Productos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Lista de Productos</h2>
+
+    <input type="text" id="busqueda" placeholder="🔍 Buscar producto..." onkeyup="filtrarTabla()">
+
+    <button onclick="mostrarFormularioAgregar()">+ Añadir Producto</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody id="tablaProductos">
+            <!-- Productos se cargarán aquí -->
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal para agregar producto -->
+<div id="modalAgregar" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModalAgregar()">&times;</span>
+        <h3>Agregar Nuevo Producto</h3>
+        <label>Nombre:</label>
+        <input type="text" id="nuevoNombre"><br><br>
+        <label>Precio:</label>
+        <input type="number" id="nuevoPrecio"><br><br>
+        <label>Cantidad:</label>
+        <input type="number" id="nuevaCantidad"><br><br>
+        <label>Imagen (selecciona de carpeta /img):</label>
+        <select id="nuevaImagenURL"></select><br><br>
+        <button onclick="agregarProducto()">Guardar</button>
+    </div>
+</div>
+
+<!-- Modal para editar producto -->
+<div id="modalEdicion" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModalEdicion()">&times;</span>
+        <h3>Editar Producto</h3>
+        <input type="hidden" id="editID">
+        <label>Nombre:</label>
+        <input type="text" id="editNombre"><br><br>
+        <label>Precio:</label>
+        <input type="number" id="editPrecio"><br><br>
+        <label>Cantidad:</label>
+        <input type="number" id="editCantidad"><br><br>
+        <button onclick="guardarEdicion()">Guardar Cambios</button>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2024 Liliana.com - Todos los derechos reservados</p>
+</footer>
+
+<script src="../js/tabla_produc.js"></script>
+
+</body>
+</html>
+

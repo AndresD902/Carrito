@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!--links para los iconos-->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!--links para los iconos-->
+    <link href="https://fonts.googleapis.com/css2?family=Nerko+One&display=swap" rel="stylesheet">
+    <!--esta linea se cambia cuando quieres agregar mas tipos de letras
+    -->
+    <!--se conecta con la api de google funciona con internet, primero hay que poner esto que el link de css-->
+    <script src="https://kit.fontawesome.com/2a809990d0.js" crossorigin="anonymous"></script><!--archivos javascrip-->
+
+    <link rel="stylesheet" href="../CSS/Registro_pro.css">
+   
+</head>
+<body>
+  <header>
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Inicio</a></li>
+            <li><a href="#nosotros">Sobre Nosotros</a></li>
+            <li><a href="Tienda.html">Productos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+    
+
+
+    <!--iconos como barra de navegacion-->
+    <div id="naveg">
+        <a href="Registro_usuario.html"><i class="fa-solid fa-fire"></i>Registro usuarios</a> <!--en href esta el link para dirreccionarlos a otra pagina-->
+        <!--iconos salen de internet de aqui https://fontawesome.com/icons/fire?f=classic&s=solid-->
+      <!--en href esta el link para dirreccionarlos a otra pagina-->
+    </div>
+    
+    <div id="contenedor_productos">
+        
+        <h1 id="registro"> Registro De Productos</h1>
+    <class id="letra"></class>
+    <class id="codigo"></class>
+        <br>
+        <label for="codigo" id="letra">Codigo:</label> <br>
+      <br>
+      <input type="text" id="codigo" required> <br>
+      <br>
+        
+      <!-- Lista desplegable de categorías -->
+    <label for="categoria" id="letra">Selecciona una categoría:</label> <br>
+    <select name="categoria" id="categoria" required>
+      <option value="" disabled selected>-- Elige una opción --</option>
+      <option value="accesorios_adornos">Accesorios y Adornos</option>
+      <option value="papeleria">Papelería</option>
+      <option value="navidad">Navidad</option>
+      <option value="pinateria">Piñatería</option>
+      <option value="jugueteria">Juguetería</option>
+      <option value="peluches">Peluches</option>
+      <option value="belleza_bolsos">Belleza y Bolsos</option>
+      <option value="hogar">Hogar</option>
+    </select>
+    <br><br>
+
+
+      <label for="nombrePro" id="letra">Nombre:</label> <br>
+      <br>
+      <input type="text" id="codigo" required> <br>
+      <br>
+
+      <label for="imagen" id="letra">Subir Imagen:</label> <br><br>
+    <input type="file" id="imagin" name="imagen" accept="image/*" required> <br>
+     
+    <label for="Marca" id="letra">Marca:</label> <br>
+      <br>
+      <input type="text" id="codigo" required> <br> 
+      <br>
+      <label for="descripcion" id="letra">Descripción:</label> <br>
+
+            <textarea id="descripcion" name="descripcion" id="Marca" required></textarea>
+      <br>
+      <label for="Precio" id="letra">Precio: </label> <br>
+      <br>
+      <input type="number" id="codigo" required> <br>
+        <br>
+      <label for="cantidad" id="letra">cantidad: </label> <br>
+      <br>
+      <input type="number" id="codigo"  required> <br>
+      <br>
+      <br>
+      <br>
+      
+         <div id="boton_conte">
+
+            <button id="boton1">Enviar</button>
+         </div>
+         
+      <br>
+    
+
+    </div>
+
+    <footer>
+      <p>&copy; 2024 Liliana.com - Todos los derechos reservados</p>
+  </footer>
+  
+  <script src="../js/pie_pagina.js"></script> <!-- Asegúrate de enlazar el JS del carrusel -->
+
+</body>
+</html>

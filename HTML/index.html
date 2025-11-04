@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nerko+One&display=swap" rel="stylesheet">
+    <!--esta linea se cambia cuando quieres agregar mas tipos de letras
+    -->
+    <!--se conecta con la api de google funciona con internet, primero hay que poner esto que el link de css-->
+    <script src="https://kit.fontawesome.com/2a809990d0.js" crossorigin="anonymous"></script><!--archivos javascrip-->
+    <link rel="stylesheet" href="../CSS/style.css"><!--para conectarlo con el style-->
+
+   
+</head>
+
+<body>
+
+  <!--iconos como barra de navegacion-->
+  <div id="naveg">
+    <a href="RegistroU.html"><i class="fa-solid fa-fire"></i>usuarios</a> <!--en href esta el link para dirreccionarlos a otra pagina-->
+    <!--iconos salen de internet de aqui https://fontawesome.com/icons/fire?f=classic&s=solid-->
+    <a href="Tienda.html"> <i class="fa-solid fa-square-virus"></i>Favoritos</a><!--en href esta el link para dirreccionarlos a otra pagina-->
+    </div>
+
+    <!--Etiquetas para estilos de textos-------------------------------------------------------------------->
+
+    <!--Etiqueta para algo importante-->
+    <strong>Texto de prueba</strong><br>
+    <!--Etiqueta para texto subrayado-->
+    <u>Texto subrayado</u><br>
+    <!--Etiqueta para texto en negrita-->
+    <b>texto negrita</b><br>
+    <!--Etiqueta para texto en cursiva-->
+    <em>cursiva</em><br>
+    <!--Etiqueta para texto suindice-->
+    <p>H <sub>2</sub>0</p><br>
+    <!--Etiqueta para texto superindice-->
+    <p>S <sub>2</sub></p> <br>
+
+    
+    <!--cita para otra fuente, lo redirrecciona a ese sitio web, hipervinculos-->
+    <a href="https://www.youtube.com/watch?v=pry-ZU6StYk&list=RDDR3TInNAWTI&index=6">youtube</a><br>
+
+    <!--se utilizar para subrayar cosas importantes de un texto -->
+    <p>El mecanismo de herencia es uno de los pilares fundamentales en los que se basa la programación orientada a <br>
+         Es un mecanismo que <ins>permite definir nuevas clases </ins> permite definir nuevas clases a partir de otras ya definidas de modo que si en la definición de una clase <br>
+         indicamos que ésta deriva de otra,entonces la primera -a la que se le suele llamar clase hija- será tratada por el compilador <br>
+         automáticamente como si su definición incluyese la definición de la segunda –a la que se le suele llamar clase padre o clase basebr    <br>
+        </p>
+       <!--especifica una accon de otra fuente, no se pega  es como centrado-->
+       <blockquote cite="https://www.youtube.com/watch?v=MvITnIylaQ8">Andrés Cepeda estrena oficialmente el video del primer sencillo del reciente álbum, 
+        ''Lo mejor que hay en mi vida', bajo la producción de Brash3D y dirigido por Jaime López. 
+        El video fue rodado en ambientes virtuales donde se usaron cámaras EPIC,
+         en configuración 3D para capturar al artista.''
+       </blockquote> 
+
+       <!--ETIQUETAS PARA ESTRUCTURAR EL CONTENIDO-------------------------------------------------->
+       <!--ETIQUETAS DE LISTAS SIN ORDEN-->
+       <ul>
+             <li>pasitos</li>
+             <li>de mi</li>
+             <li>piel</li>
+       </ul>
+        <!--ETIQUETAS DE LISTAS con ORDEN-->
+        <ol>
+            <li>pasitos</li>
+            <li>de mi</li>
+            <li>piel</li>
+        </ol>
+
+
+        <!--ETIQUETAS DE NAVEGACION------------------------------------------------------------------------->
+        <Nav>
+            <li><a href="https://pascualbravo.edu.co/"></a>inicio</li>
+            <li><a href="https://pascualbravo.edu.co/estudiantes/"></a>estudiantes</li>
+            <li><a href="https://pascualbravo.edu.co/docentes-y-empleados/"></a>docentes</li>
+        </Nav>
+
+     <!--TABLAS--> 
+      <!--TABLA PROPORCIONAL--> 
+        <table border="3">
+            <tr> <!--fila.1-->
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Telefono</th>
+            </tr>
+            <tr> <!--fila.2-->
+                <td>Maria</td>
+                <td>18</td>
+                <td>3125401526</td>
+            </tr>
+            <tr> <!--fila.3-->
+                <td>Paula</td>
+                <td>19</td>
+                <td>3164485723</td>
+            </tr>
+            <tr> <!--fila.4-->
+                <td>Juan</td>
+                <td>26</td>
+                <td>3187956214</td>
+            </tr>
+
+        </table>
+        <br>
+        <!--tablas sin estructura cuadriculada-->
+        <table border="1">
+            <tr><!--fila.1-->
+                <th colspan="2">jugadores</th> //ocupa dos celdas
+                  <th>puntos</th>
+            </tr>
+
+            <tr><!--fila.2-->
+                <td>juan</td>
+                <td>Maria</td>
+                <td> 20</td>
+            </tr>
+          
+            <tr><!--fila.3-->
+                <td colspan="2">paula</td>
+                <td>30</td>
+            </tr>
+<br> 
+        </table>
+        <table border="1" witdh="90px" height="60px">
+            <tr><!--fila.1-->
+                <th colspan="2">jugadores</th>
+                  <th>puntos</th>
+            </tr>
+
+            <tr>
+                <th>juan</th>
+                <th>Maria</th>
+                <th rowspan="2">20</th>
+            </tr>
+            <tr>
+                <td colspan="2">paula</td>
+            </tr>
+        </table>
+
+    <h1 class="conectar_grupo_elementos">Formulario de datos personales</h1><br>
+    <h2 id="ol" class="conectar_grupo_elementos">Presentado por Lina Paola Suarez Diaz </h2><br>
+    <p class="conectar_grupo_elementos">soy parrafo aquiiiiiiiiiiiiiiiiiii juajauajauaj
+        paque vean pues mijos aprendan pues
+    </p>
+
+
+    <form action>
+    <label for="nombre">Ingrese su nombre</label> <br>
+    <input type="text" id="nombre" placeholder="nombre" required> <br>
+
+    <label for="edad">ingrese su edad</label><br>
+    <input type="number" id="edad" min="0" max="100" placeholder="Ej:18"> <br>
+
+    <label for="edad">ingrese su contraseña</label><br>
+    <input type="password" id="contraseña" minlength="3" maxlength="10"> <br>
+
+    <label for="correo">ingrese su correo</label><br>
+     <input type="email" id="correo"><br>
+
+    <label for="fecha_nac">fecha de nacimiento</label><br>
+    <input type="date" id="fecha_nac"><br>
+
+    <label for="archivo">cargue el arcchivo</label><br>
+    <input type="file" id="archivo"><br>
+
+    <p>seleccione su genero</p>
+    <label for="fem">femenino</label>
+    <input type="radio" id="fem" name="genero"><br>
+
+    <label for="mas">Masculino</label>
+    <input type="radio" id="mas" name="genero"><br>
+
+    <p>seleccione su  deporte</p>
+    <label for="natacion">natacion</label><br>
+    <input type="checkbox" name="deporte" id="natacion" name="deporte">
+
+    <label for="baloncesto">baloncesto</label><br>
+    <input type="checkbox" name="deporte" id="baloncesto" name="deporte">
+
+    <label for="voleibol">voleibol</label><br>
+    <input type="checkbox" name="deporte" id="voleibol" name="deporte">
+
+    <label for="futbol">futbol</label><br>
+    <input type="checkbox" name="deporte" id="futbol" name="deporte">
+
+    <label for="comida">seleccione su comida favorita</label><br>
+    <select name="comida" id="comida">
+
+    <option value="">Hamburguesa</option>
+    <option value="">carne</option>
+    <option value="">ensalada</option>
+
+    </select><br>
+    <label for="observacion">observacion</label> <br>
+    <textarea name="" id="observacion" cols="50" rows="5"></textarea> <br> <!--cols es ancho, rows largo-->
+
+  
+
+
+    </form>
+ 
+
+<footer>
+    <p>pie de pagina</p>
+</footer>
+
+<div id="container1"> <!--contenedor 1-->
+<h2 id="title1">Falta de Consistencia en el Comportamiento</h2>
+<p id="parra"> 
+    Si la persona muestra comportamientos contradictorios o inconsistentes, 
+    como ser muy cariñoso un día y distante al siguiente sin una razón clara, 
+    puede ser una señal de que no está siendo genuino.
+</p>
+</div>
+<br>
+<div id="container2"> <!--contenedor 2-->
+    <h2 id="title2"> No Invierten en la Relación  </h2>
+<p id="parra2">   
+
+    Una relación sana requiere esfuerzo de ambas partes. 
+    Si parece que eres el único que invierte tiempo y energía en la relación,
+     podría ser una señal de que la otra persona no está tan comprometida como tú.
+</p>
+</div>
+<br>
+<div id="container3">
+
+    <p id="parra3">La comunicación abierta y honesta es clave.
+         Si sientes que no puedes comunicarte con claridad o que tus preocupaciones no son tomadas en serio,
+         esto puede ser una señal de que la relación no es equilibrada.
+        </p>
+</div>
+
+    <br>
+    <input type="submit"> <!--boton pata enviar-->
+
+    <h3 ID="DATOS">DATOS PERSONALES</h3>
+
+    <form action>
+
+        <label for="nombre">Ingrese su Nombre</label> <br>
+        <input type="text" id="nombre" placeholder="Ej:camila" required> <br>
+
+        <label for="nombre">Ingrese su Apellido</label> <br>
+        <input type="text" id="nombre" placeholder="Ej:sanchez" required> <br>
+    
+        <label for="edad">ingrese su Edad</label><br>
+        <input type="number" id="edad" min="0" max="100" placeholder="Ej:18"> <br>   
+
+        <label for="num_te">ingrese su Numero Telefonico</label><br>
+        <input type="number" id="num_te"  placeholder="Ej:312540152"> <br>
+
+        <label for="correo">Ingrese su correo </label> <br>
+        <input type="email" id="correo" placeholder="Ej:camilasanchez@gmail.com" required> <br>
+
+
+        <h4>Seleccione su genero</h4>
+        <label for="fem">femenino</label>
+        <input type="radio" id="fem" name="genero"><br>
+    
+        <label for="mas">Masculino</label>
+        <input type="radio" id="mas" name="genero"><br>
+        <br>
+            
+        <label for="sisben">Seleccione el grupo del sisben</label><br>
+        <select name="sisben" id="sisben">
+        <option value="">seleccione</option>
+        <option value="">A1-A5</option>
+        <option value="">B1-B7</option>
+        <option value="">C1-C18</option>
+        <option value="">D1-D21</option>
+        <option value="">No tengo sisben</option>
+       
+        </select><br>
+
+
+        <h3>DATOS DEL TUTOR LEGAL</h3>
+        <label for="tutor">ingrese el nombre de su tutor </label><br>
+        <input type="text" id="tutor"  placeholder="Ej:Diana"> <br>
+
+        <label for="tuto_ape">ingrese el Apellido de su tutor </label><br>
+        <input type="text" id="tuto_ape"  placeholder="Ej:sanchez"> <br>
+
+        <label for="num_tu">ingrese el Numero Telefonico de su tutor</label><br>
+        <input type="number" id="num_tu"  placeholder="Ej:3105894156"> <br>
+        <br>
+        <label for="Parentesco">Parentesco</label><br>
+
+        <label for="mam">mamá </label>
+        <input type="radio" id="mam" name="parentesc"><br>
+
+        <label for="pap">papá </label>
+        <input type="radio" id="pap" name="parentesc"><br>
+
+        <label for="abue">abuela</label>
+        <input type="radio" id="abue" name="parentesc"><br>
+
+        <label for="abuelo">abuelo</label>
+        <input type="radio" id="abuelo" name="parentesc"><br>
+
+        <label for="otro">otro </label>
+        <input type="radio" id="otro" name="parentesc"><br>
+
+        <h3>DATOS ADICIONALES</h3>
+
+        <label for="materia">Seleccione su materia favorita</label><br>
+        <select name="materia" id="materia">
+        <option value="">seleccione</option>
+        <option value="">Matematicas</option>
+        <option value="">Lengua Castellana</option>
+        <option value="">Sociales</option>
+        <option value="">Ingles</option>
+        <option value="">Tecnologia</option>
+        </select><br>
+        <br>
+        <label for="curso">Seleccione el grado que esta cursando</label><br>
+        <label for="primer">1°</label>
+        <input type="radio" id="primer" name="curso"><br>
+    
+        <label for="segu">2°</label>
+        <input type="radio" id="segu" name="curso"><br>
+       
+        <label for="ter">3°</label>
+        <input type="radio" id="ter" name="curso"><br>
+       
+        <label for="cuar">4°</label>
+        <input type="radio" id="cuar" name="curso"><br>
+       
+        <label for="quin">5°</label>
+        <input type="radio" id="quin" name="curso"><br>
+       
+        <label for="sex">6°</label>
+        <input type="radio" id="sex" name="curso"><br>
+       
+        <label for="sep">7°</label>
+        <input type="radio" id="sep" name="curso"><br>
+        
+        <label for="oct">8°</label>
+        <input type="radio" id="oct" name="curso"><br>
+        
+        <label for="nov">9°</label>
+        <input type="radio" id="nov" name="curso"><br>
+       
+        <label for="deci">10°</label>
+        <input type="radio" id="deci" name="curso"><br>
+
+        <label for="once">11°</label>
+        <input type="radio" id="once" name="curso"><br>
+        <br>
+
+        <label for="carrera">¿Que carrera o profesion le gustaria hacer?</label> <br>
+        <input type="text" id="carrera" placeholder="Ej:ingenieria, panadero" required> <br>
+
+
+
+    </form>
+     <br>
+    <label for="sugerencias">Sugerencias</label> <br>
+    <textarea name="" id="sugerencias" cols="90" rows="3"></textarea> <br>   
+
+    <input type="submit">
+
+
+
+
+
+
+    <div id="boton_conte">
+        <button onclick="window.location.href='https://www.google.com'">Ir a Google</button>
+<!botton para redigirirse a una pagina>
+
+
+<button onclick="saludar()">Saludar</button>
+<script>
+  function saludar() {
+      alert("¡Hola, bienvenido!");
+  }
+</script>
+    </div>
+
+
+
+
+
+
+
+
+</body>
+</html>
